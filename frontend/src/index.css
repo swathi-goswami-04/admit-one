@@ -1,0 +1,40 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Bricolage Grotesque", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Figtree", ui-sans-serif, system-ui, sans-serif;
+  --color-mist: #0e0809;   /* page: stage-night black */
+  --color-card: #1c1114;   /* surfaces */
+  --color-ink: #f5e9e6;    /* text */
+  --color-hot: #ff3b4e;    /* firework red */
+  --color-sky: #6d8bff;
+  --color-sun: #ffb23e;
+  --color-plum: #b476ff;
+  --color-ok: #3fd1b4;
+}
+html { color-scheme: dark; }
+body { background: var(--color-mist); color: var(--color-ink); font-family: var(--font-sans); }
+:focus-visible { outline: 3px solid var(--color-sun); outline-offset: 2px; }
+
+.field { width: 100%; border-radius: .9rem; border: 2px solid rgb(245 233 230 / .16); background: #261619; color: var(--color-ink); padding: .55rem .8rem; font-size: .9rem; }
+.field:focus { border-color: var(--color-hot); outline: none; }
+.btn { display: inline-flex; align-items: center; justify-content: center; border-radius: 9999px; padding: .6rem 1.2rem; font-size: .9rem; font-weight: 700; transition: background .15s, opacity .15s; }
+.btn:disabled { opacity: .4; cursor: not-allowed; }
+.btn-ink { background: var(--color-ink); color: #1a0d10; }
+.btn-ink:not(:disabled):hover { background: #fff; }
+.btn-hot { background: var(--color-hot); color: #fff; }
+.btn-hot:not(:disabled):hover { background: #ff5b6b; }
+.btn-line { border: 2px solid rgb(245 233 230 / .22); }
+.btn-line:hover { border-color: var(--color-ink); }
+
+/* ticket perforation: dashed divider with two notches */
+.perf { position: relative; border-top: 2px dashed rgb(245 233 230 / .22); }
+.perf::before, .perf::after { content: ""; position: absolute; top: -11px; width: 20px; height: 20px; border-radius: 9999px; background: var(--color-mist); }
+.perf::before { left: -10px; }
+.perf::after { right: -10px; }
+@media (min-width: 640px) {
+  .perf { border-top: 0; border-left: 2px dashed rgb(245 233 230 / .22); }
+  .perf::before, .perf::after { left: -11px; right: auto; }
+  .perf::before { top: -10px; }
+  .perf::after { top: auto; bottom: -10px; }
+}
